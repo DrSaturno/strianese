@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Administración Strianese</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="sidebar"></aside>
+  <div class="admin-main">
+    <header class="admin-topbar" id="topbar"></header>
+    <main class="admin-content">
+
+      <div class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Resumen general de la operación de usados.</p>
+        </div>
+        <div class="page-head-actions">
+          <a href="cargar-usado.html" class="btn btn-primary" id="btn-new"></a>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Usados cargados recientemente</h3>
+          <a href="usados.html" class="btn btn-ghost-blue btn-sm">Ver todos los usados</a>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Vehículo</th>
+                <th>Año</th>
+                <th>Kilometraje</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Última actualización</th>
+              </tr>
+            </thead>
+            <tbody id="recent-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="../js/usados-data.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  AdminAuth.guard();
+  AdminUI.renderShell('dashboard');
+  document.getElementById('btn-new').innerHTML = Icons.plus + ' Cargar usado';
+
+  const list = UsadosData.all();
+  const count = (estado) => list.filter(v => v.estado === estado).length;
+  const esc = AdminUI.escapeHtml;
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-icon blue">${Icons.car}</div>
+      <div><div class="stat-num">${list.length}</div><div class="stat-label">Usados cargados</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">${Icons.check}</div>
+      <div><div class="stat-num">${count('publicado')}</div><div class="stat-label">Publicados en la web</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon amber">${Icons.edit}</div>
+      <div><div class="stat-num">${count('borrador')}</div><div class="stat-label">Borradores</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon gray">${Icons.pause}</div>
+      <div><div class="stat-num">${count('pausado')}</div><div class="stat-label">Pausados</div></div>
+    </div>`;
+
+  document.getElementById('recent-body').innerHTML = list.slice(0, 5).map(v => {
+    const e = UsadosData.ESTADOS[v.estado] || UsadosData.ESTADOS.borrador;
+    const foto = v.fotos && v.fotos.length ? `<img src="${esc(UsadosData.fotoSrc(v.fotos[0], '../'))}" alt="">` : '';
+    return `
+      <tr style="cursor:pointer" onclick="location.href='cargar-usado.html?id=${esc(v.id)}'">
+        <td>
+          <div class="veh-cell">
+            <div class="veh-thumb">${foto}</div>
+            <div>
+              <div class="veh-name">${esc(UsadosData.titulo(v))}</div>
+              <div class="veh-sub">${esc(v.combustible)} · ${esc(v.transmision)} · ${esc(v.color)}</div>
+            </div>
+          </div>
+        </td>
+        <td class="td-muted">${v.anio}</td>
+        <td class="td-muted">${UsadosData.fmtKm(v.km)}</td>
+        <td class="td-price">${UsadosData.fmtPrecio(v)}</td>
+        <td><span class="badge ${e.cls}">${e.label}</span></td>
+        <td class="td-muted">${UsadosData.fmtFecha(v.actualizado)}</td>
+      </tr>`;
+  }).join('');
+</script>
+</body>
+</html>

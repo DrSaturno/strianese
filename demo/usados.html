@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usados Seleccionados | Strianese Concesionario</title>
+  <meta name="description" content="Usados seleccionados con garantía Strianese. Financiación, toma de usado y respaldo de concesionario oficial. Todas las marcas y modelos.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">STRIANESE</a>
+    <button class="nav-toggle" aria-label="Menú">☰</button>
+    <div class="nav-links">
+      <a href="ford.html">Ford</a>
+      <a href="hyundai.html">Hyundai</a>
+      <a href="usados.html" class="active">Usados</a>
+      <a href="plan-ovalo.html">Plan Óvalo</a>
+      <a href="flotas.html">Ventas Corporativas</a>
+      <a href="posventa.html">Posventa</a>
+      <a href="contacto.html#sucursales">Sucursales</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <a href="contacto.html" class="nav-cta">Cotizar →</a>
+  </div>
+</nav>
+
+<!-- HERO USADOS -->
+<section class="hero-sub" style="background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);">
+  <div class="container">
+    <div class="hero-badge" style="background:rgba(245,166,35,.15);border-color:rgba(245,166,35,.4);color:#F5A623;">Catálogo de Usados</div>
+    <h1>Encontrá tu próximo usado en Strianese</h1>
+    <p>Vehículos seleccionados, revisados y con garantía. Financiación, toma de usado y el respaldo de un concesionario oficial.</p>
+  </div>
+</section>
+
+<!-- FILTROS -->
+<section class="section" style="padding-top:2rem;padding-bottom:1rem;">
+  <div class="container">
+    <form class="filters-bar" id="usados-filters-dyn">
+      <div class="filter-group">
+        <label>Marca</label>
+        <select id="filter-brand">
+          <option value="">Todas las marcas</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Año desde</label>
+        <select id="filter-year">
+          <option value="">Todos los años</option>
+          <option value="2023">2023+</option>
+          <option value="2021">2021+</option>
+          <option value="2019">2019+</option>
+          <option value="2017">2017+</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Precio hasta</label>
+        <select id="filter-price">
+          <option value="">Sin límite</option>
+          <option value="15000000">Hasta $15.000.000</option>
+          <option value="20000000">Hasta $20.000.000</option>
+          <option value="25000000">Hasta $25.000.000</option>
+          <option value="30000000">Hasta $30.000.000</option>
+          <option value="40000000">Hasta $40.000.000</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Combustible</label>
+        <select id="filter-fuel">
+          <option value="">Todos</option>
+          <option>Nafta</option>
+          <option>Diésel</option>
+          <option>Híbrido</option>
+          <option>GNC</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Transmisión</label>
+        <select id="filter-trans">
+          <option value="">Todas</option>
+          <option>Manual</option>
+          <option>Automática</option>
+        </select>
+      </div>
+      <div class="filter-group" style="flex:0;">
+        <label>&nbsp;</label>
+        <button type="button" class="btn-gold" id="btn-clear-filters">Limpiar filtros</button>
+      </div>
+    </form>
+    <div class="catalog-toolbar" style="margin-top:1rem;">
+      <p class="results-count" id="results-count"><strong>0</strong> usados encontrados</p>
+      <div class="catalog-sort">
+        Ordenar por:
+        <select id="sort-by">
+          <option value="recientes">Más recientes</option>
+          <option value="precio-asc">Menor precio</option>
+          <option value="precio-desc">Mayor precio</option>
+          <option value="km-asc">Menos kilómetros</option>
+          <option value="anio-desc">Año (más nuevo)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="vehicle-grid" id="usados-grid"></div>
+    <div id="usados-empty" style="display:none;text-align:center;padding:3rem 1rem;color:var(--gray-500);">
+      <p style="font-size:1.05rem;font-weight:600;color:var(--gray-700);margin-bottom:.3rem;">No encontramos usados con esos filtros</p>
+      <p style="font-size:.88rem;">Probá ampliando la búsqueda o consultanos: te ayudamos a encontrarlo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS USADOS -->
+<section class="section section-alt fade-in">
+  <div class="container">
+    <div class="section-header">
+      <h2>¿Por qué comprar tu usado en Strianese?</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h4>Transparencia total</h4>
+        <p>Historial verificado, kilometraje real y estado mecánico detallado</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h4>Financiación a medida</h4>
+        <p>Cuotas accesibles y planes pensados para vos</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h4>Tomamos tu usado</h4>
+        <p>Traé tu vehículo y lo tomamos como parte de pago</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h4>Respaldo Strianese</h4>
+        <p>Más de 100 años de trayectoria avalan cada operación</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section fade-in">
+  <div class="container">
+    <div class="promo-banner" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);">
+      <div>
+        <h3>¿No encontrás el usado que buscás?</h3>
+        <p>Nuestro equipo te ayuda a encontrarlo. Contanos qué estás buscando y te conseguimos opciones.</p>
+      </div>
+      <a href="contacto.html?origen=usados" class="btn-primary">Contactar asesor →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>STRIANESE</h3>
+        <p>Concesionario oficial Ford e Hyundai. Más de 100 años de trayectoria junto a nuestros clientes.</p>
+        <div class="footer-contact">📞 <a href="tel:08102228000">0810 222 8000</a></div>
+        <div class="footer-contact">✉ <a href="mailto:info@strianese.com.ar">info@strianese.com.ar</a></div>
+        <div class="social-links">
+          <a href="#">f</a>
+          <a href="#">ig</a>
+          <a href="#">yt</a>
+          <a href="#">𝕏</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces rápidos</h4>
+        <a href="ford.html">Ford 0 km</a>
+        <a href="hyundai.html">Hyundai 0 km</a>
+        <a href="usados.html">Usados</a>
+        <a href="plan-ovalo.html">Plan Óvalo</a>
+        <a href="flotas.html">Ventas Corporativas</a>
+        <a href="contacto.html#sucursales">Sucursales</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Posventa</h4>
+        <a href="posventa.html">Turnos online</a>
+        <a href="posventa.html">Repuestos originales</a>
+        <a href="posventa.html">Garantía</a>
+        <a href="posventa.html">Consejos y mantenimiento</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Suscribite a nuestro newsletter</h4>
+        <p>Enterate de novedades, lanzamientos y promociones exclusivas.</p>
+        <form class="newsletter-form" data-demo data-origin="Newsletter">
+          <input type="email" placeholder="Ingresá tu email">
+          <button type="submit">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Strianese. Todos los derechos reservados.</span>
+      <div>
+        <a href="#">Términos y condiciones</a> · <a href="#">Política de privacidad</a> · <a href="admin/login.html" class="footer-admin-link">Administración</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="whatsapp-fab" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="js/usados-data.js"></script>
+<script>
+(() => {
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = (id) => document.getElementById(id);
+  const grid = $('usados-grid');
+
+  // El catálogo público solo muestra vehículos en estado "publicado"
+  const publicados = UsadosData.published();
+
+  // Marcas disponibles según lo cargado
+  const marcas = [...new Set(publicados.map(v => v.marca))].sort();
+  $('filter-brand').innerHTML = '<option value="">Todas las marcas</option>' +
+    marcas.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+
+  function card(v) {
+    const foto = v.fotos && v.fotos.length
+      ? `<img src="${esc(UsadosData.fotoSrc(v.fotos[0]))}" alt="${esc(UsadosData.titulo(v))} usado ${v.anio}" loading="lazy">`
+      : '';
+    const badges = v.destacado
+      ? '<span class="vehicle-badge" style="background:var(--blue);">Destacado</span>'
+      : '<span class="vehicle-badge usado">Usado</span>';
+    const ml = v.mlLink
+      ? `<a href="${esc(v.mlLink)}" target="_blank" rel="noopener" class="btn-gold btn-sm" style="border-radius:8px;">Ver en ML</a>`
+      : `<a href="contacto.html?origen=usados&modelo=${encodeURIComponent(v.modelo)}" class="btn-outline-dark btn-sm">Consultar</a>`;
+    return `
+      <div class="vehicle-card used-card">
+        <a href="usado.html?id=${esc(v.id)}">
+          <div class="vehicle-img" style="background:linear-gradient(135deg,#e8e8e8,#d0d0d0);">
+            ${badges}
+            ${foto}
+          </div>
+        </a>
+        <div class="vehicle-info">
+          <span class="brand">${esc(v.marca)}</span>
+          <h3><a href="usado.html?id=${esc(v.id)}">${esc([v.modelo, v.version].filter(Boolean).join(' '))}</a></h3>
+          <div class="used-meta">
+            <span>📅 ${v.anio}</span>
+            <span>📏 ${UsadosData.fmtKm(v.km)}</span>
+            <span>⛽ ${esc(v.combustible)}</span>
+            <span>⚙️ ${esc(v.transmision)}</span>
+          </div>
+          <div class="vehicle-price">${UsadosData.fmtPrecio(v)}</div>
+          <div class="vehicle-actions">
+            <a href="usado.html?id=${esc(v.id)}" class="btn-blue btn-sm">Ver ficha</a>
+            ${ml}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function render() {
+    const brand = $('filter-brand').value;
+    const yearMin = parseInt($('filter-year').value) || 0;
+    const priceMax = parseInt($('filter-price').value) || 0;
+    const fuel = $('filter-fuel').value;
+    const trans = $('filter-trans').value;
+    const sort = $('sort-by').value;
+
+    let list = publicados.filter(v => {
+      if (brand && v.marca !== brand) return false;
+      if (yearMin && v.anio < yearMin) return false;
+      if (priceMax && v.precio > priceMax) return false;
+      if (fuel && v.combustible !== fuel) return false;
+      if (trans && v.transmision !== trans) return false;
+      return true;
+    });
+
+    if (sort === 'precio-asc') list.sort((a, b) => a.precio - b.precio);
+    else if (sort === 'precio-desc') list.sort((a, b) => b.precio - a.precio);
+    else if (sort === 'km-asc') list.sort((a, b) => a.km - b.km);
+    else if (sort === 'anio-desc') list.sort((a, b) => b.anio - a.anio);
+    // "recientes" ya viene ordenado por fecha de actualización
+
+    grid.innerHTML = list.map(card).join('');
+    $('usados-empty').style.display = list.length ? 'none' : 'block';
+    $('results-count').innerHTML = `<strong>${list.length}</strong> usados encontrados`;
+  }
+
+  $('usados-filters-dyn').addEventListener('change', render);
+  $('sort-by').addEventListener('change', render);
+  $('btn-clear-filters').addEventListener('click', () => {
+    $('usados-filters-dyn').reset();
+    $('sort-by').value = 'recientes';
+    render();
+  });
+
+  render();
+})();
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

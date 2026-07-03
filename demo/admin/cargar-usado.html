@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cargar usado | Administración Strianese</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="sidebar"></aside>
+  <div class="admin-main">
+    <header class="admin-topbar" id="topbar"></header>
+    <main class="admin-content">
+
+      <div class="breadcrumb">
+        <a href="usados.html">Usados</a><span class="sep">›</span><span class="current" id="bc-current">Cargar usado</span>
+      </div>
+
+      <div class="page-head">
+        <div>
+          <h1 id="page-title">Cargar usado</h1>
+          <p>Completá la información del vehículo para crear una nueva publicación en el sitio web.</p>
+        </div>
+        <div class="page-head-actions">
+          <a href="#" class="btn btn-ghost-blue" id="btn-preview" target="_blank" style="display:none"></a>
+        </div>
+      </div>
+
+      <div class="form-layout">
+
+        <!-- ══════════ COLUMNA FORMULARIO ══════════ -->
+        <form class="panel" id="usado-form" novalidate>
+
+          <!-- 1. Información básica -->
+          <div class="form-section">
+            <div class="form-section-title" id="st-1">1. Información básica</div>
+            <div class="f-grid">
+              <div class="f-group">
+                <label>Marca <span class="req">*</span></label>
+                <input type="text" id="f-marca" list="marcas-list" placeholder="Ej: Toyota" required>
+                <datalist id="marcas-list">
+                  <option>Ford</option><option>Hyundai</option><option>Toyota</option>
+                  <option>Volkswagen</option><option>Chevrolet</option><option>Renault</option>
+                  <option>Peugeot</option><option>Fiat</option><option>Jeep</option><option>Nissan</option>
+                </datalist>
+                <span class="f-error">Ingresá la marca.</span>
+              </div>
+              <div class="f-group">
+                <label>Modelo <span class="req">*</span></label>
+                <input type="text" id="f-modelo" placeholder="Ej: Hilux" required>
+                <span class="f-error">Ingresá el modelo.</span>
+              </div>
+              <div class="f-group">
+                <label>Versión <span class="req">*</span></label>
+                <input type="text" id="f-version" placeholder="Ej: SRX 4x4" required>
+                <span class="f-error">Ingresá la versión.</span>
+              </div>
+              <div class="f-group">
+                <label>Año <span class="req">*</span></label>
+                <input type="number" id="f-anio" min="1990" max="2027" placeholder="Ej: 2021" required>
+                <span class="f-error">Ingresá un año válido.</span>
+              </div>
+              <div class="f-group">
+                <label>Kilometraje <span class="req">*</span></label>
+                <div class="f-suffix">
+                  <input type="number" id="f-km" min="0" placeholder="Ej: 62500" required>
+                  <span class="suffix">km</span>
+                </div>
+                <span class="f-error">Ingresá el kilometraje.</span>
+              </div>
+              <div class="f-group">
+                <label>Precio <span class="req">*</span></label>
+                <input type="number" id="f-precio" min="0" placeholder="Ej: 38900000" required>
+                <span class="f-error">Ingresá el precio.</span>
+              </div>
+              <div class="f-group">
+                <label>Moneda <span class="req">*</span></label>
+                <select id="f-moneda" required>
+                  <option value="ARS">ARS - Pesos</option>
+                  <option value="USD">USD - Dólares</option>
+                </select>
+              </div>
+              <div class="f-group">
+                <label>Color <span class="req">*</span></label>
+                <input type="text" id="f-color" placeholder="Ej: Blanco" required>
+                <span class="f-error">Ingresá el color.</span>
+              </div>
+              <div class="f-group">
+                <label>Tipo de vehículo <span class="req">*</span></label>
+                <select id="f-tipo" required>
+                  <option value="">Seleccionar...</option>
+                  <option>Pick up</option><option>SUV</option><option>Sedán</option>
+                  <option>Hatchback</option><option>Utilitario</option><option>Coupé</option>
+                </select>
+                <span class="f-error">Seleccioná el tipo.</span>
+              </div>
+              <div class="f-group">
+                <label>Combustible <span class="req">*</span></label>
+                <select id="f-combustible" required>
+                  <option value="">Seleccionar...</option>
+                  <option>Nafta</option><option>Diésel</option><option>Híbrido</option>
+                  <option>Eléctrico</option><option>GNC</option>
+                </select>
+                <span class="f-error">Seleccioná el combustible.</span>
+              </div>
+              <div class="f-group">
+                <label>Transmisión <span class="req">*</span></label>
+                <select id="f-transmision" required>
+                  <option value="">Seleccionar...</option>
+                  <option>Manual</option><option>Automática</option>
+                </select>
+                <span class="f-error">Seleccioná la transmisión.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Descripción y equipamiento -->
+          <div class="form-section">
+            <div class="form-section-title" id="st-2">2. Descripción y equipamiento</div>
+            <div class="f-group full">
+              <label>Descripción del vehículo <span class="req">*</span></label>
+              <textarea id="f-descripcion" maxlength="2000" placeholder="Contá el estado general, services, dueños anteriores, detalles a destacar..." required></textarea>
+              <div class="char-count"><span id="desc-count">0</span>/2000</div>
+              <span class="f-error">Agregá una descripción.</span>
+            </div>
+            <div class="f-group full" style="margin-top:.8rem">
+              <label>Equipamiento destacado</label>
+              <div class="tags-box" id="tags-box">
+                <input type="text" id="tag-input" placeholder="Escribí y presioná Enter para agregar...">
+              </div>
+              <div class="tags-suggest" id="tags-suggest"></div>
+            </div>
+            <div class="f-grid-2" style="margin-top:1rem">
+              <label class="f-check"><input type="checkbox" id="f-financiacion"> Ofrece financiación</label>
+              <label class="f-check"><input type="checkbox" id="f-toma"> Se acepta toma de usado</label>
+            </div>
+          </div>
+
+          <!-- 3. Fotos -->
+          <div class="form-section">
+            <div class="form-section-title" id="st-3">3. Fotos del vehículo <span class="hint">Subí fotos claras y de buena calidad para mostrar el vehículo desde todos los ángulos.</span></div>
+            <div class="dropzone" id="dropzone">
+              <span id="dz-icon"></span>
+              <strong>Arrastrá y soltá las imágenes aquí</strong>
+              <span>o <span class="link">hacé clic para buscar en tu dispositivo</span></span>
+              <span class="dz-note">Formatos recomendados: JPG, PNG. Máx. 10 fotos por publicación.</span>
+            </div>
+            <input type="file" id="file-input" accept="image/*" multiple hidden>
+            <div class="photos-grid" id="photos-grid"></div>
+          </div>
+
+          <!-- 4. Publicación -->
+          <div class="form-section">
+            <div class="form-section-title" id="st-4">4. Publicación</div>
+            <div class="f-grid-2">
+              <div class="f-group">
+                <label>Estado de publicación <span class="req">*</span></label>
+                <select id="f-estado">
+                  <option value="borrador">Borrador</option>
+                  <option value="publicado">Publicado</option>
+                  <option value="pausado">Pausado</option>
+                </select>
+                <span class="f-note">Podés guardar como borrador o publicar directamente.</span>
+              </div>
+              <div class="f-group">
+                <label>Link de Mercado Libre (opcional)</label>
+                <input type="url" id="f-ml" placeholder="https://auto.mercadolibre.com.ar/MLA-123456789">
+                <span class="f-note">Este enlace se mostrará en la ficha del vehículo.</span>
+              </div>
+            </div>
+            <label class="f-check" style="margin-top:1rem"><input type="checkbox" id="f-destacado"> Marcar como destacado en el catálogo</label>
+          </div>
+
+          <!-- Footer -->
+          <div class="form-footer">
+            <a href="usados.html" class="btn btn-secondary">Cancelar</a>
+            <div class="right">
+              <button type="button" class="btn btn-secondary" id="btn-borrador"></button>
+              <button type="submit" class="btn btn-primary" id="btn-publicar"></button>
+            </div>
+          </div>
+        </form>
+
+        <!-- ══════════ COLUMNA DERECHA ══════════ -->
+        <div class="form-rail">
+
+          <div class="panel">
+            <div class="rail-head">
+              <h4>Vista previa de publicación</h4>
+              <span class="badge badge-borrador" id="pv-estado">Borrador</span>
+            </div>
+            <div class="preview-card">
+              <div class="preview-img" id="pv-img">
+                <div class="no-photo">Sin fotos todavía.<br>La primera foto será la portada.</div>
+              </div>
+              <div class="preview-title" id="pv-title">Título del vehículo</div>
+              <div class="preview-meta" id="pv-meta">Año · km · Combustible · Transmisión</div>
+              <div class="preview-price" id="pv-price">$ —</div>
+              <div class="preview-specs">
+                <div class="spec-row"><span class="k" id="k-color"></span><span class="v" id="pv-color">—</span></div>
+                <div class="spec-row"><span class="k" id="k-tipo"></span><span class="v" id="pv-tipo">—</span></div>
+                <div class="spec-row"><span class="k" id="k-comb"></span><span class="v" id="pv-comb">—</span></div>
+                <div class="spec-row"><span class="k" id="k-trans"></span><span class="v" id="pv-trans">—</span></div>
+              </div>
+              <a class="preview-link" id="pv-link" href="#" target="_blank" style="display:none"></a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="rail-head"><h4>Checklist de publicación</h4></div>
+            <div class="checklist" id="checklist"></div>
+          </div>
+
+          <div class="tip-box">
+            <span id="tip-icon"></span>
+            <div>
+              <strong>Consejo</strong>
+              Las publicaciones con más de 8 fotos reciben hasta 3x más consultas.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="../js/usados-data.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  AdminAuth.guard();
+  AdminUI.renderShell('usados');
+
+  const esc = AdminUI.escapeHtml;
+  const $ = (id) => document.getElementById(id);
+
+  // Íconos decorativos
+  $('st-1').insertAdjacentHTML('afterbegin', Icons.car);
+  $('st-2').insertAdjacentHTML('afterbegin', Icons.list);
+  $('st-3').insertAdjacentHTML('afterbegin', Icons.camera);
+  $('st-4').insertAdjacentHTML('afterbegin', Icons.send);
+  $('dz-icon').outerHTML = Icons.upload;
+  $('tip-icon').outerHTML = Icons.info;
+  $('k-color').innerHTML = Icons.palette + ' Color';
+  $('k-tipo').innerHTML = Icons.car + ' Tipo de vehículo';
+  $('k-comb').innerHTML = Icons.fuel + ' Combustible';
+  $('k-trans').innerHTML = Icons.gauge + ' Transmisión';
+  $('btn-borrador').innerHTML = Icons.save + ' Guardar borrador';
+  $('btn-publicar').innerHTML = Icons.send + ' Publicar';
+  $('pv-link').innerHTML = 'Ver ficha completa ' + Icons.external;
+  $('btn-preview').innerHTML = Icons.eye + ' Vista previa';
+
+  /* ── Estado ── */
+  const params = new URLSearchParams(location.search);
+  const editId = params.get('id');
+  let fotos = [];          // rutas o dataURLs
+  let equipamiento = [];
+  const MAX_FOTOS = 10;
+
+  const SUGERENCIAS = ['4x4', 'Control de estabilidad', 'Pantalla táctil', 'Cámara de retroceso',
+    'Sensores de estacionamiento', 'Climatizador automático', 'Techo panorámico', 'Cuero',
+    'Llantas de aleación', 'Encendido sin llave', 'Bluetooth', 'ACC'];
+
+  /* ── Tags de equipamiento ── */
+  function renderTags() {
+    const box = $('tags-box');
+    box.querySelectorAll('.tag-chip').forEach(c => c.remove());
+    const input = $('tag-input');
+    equipamiento.forEach((t, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'tag-chip';
+      chip.innerHTML = esc(t) + ' <button type="button" data-i="' + i + '" aria-label="Quitar">✕</button>';
+      box.insertBefore(chip, input);
+    });
+    $('tags-suggest').innerHTML = SUGERENCIAS.filter(s => !equipamiento.includes(s))
+      .map(s => `<button type="button" data-tag="${esc(s)}">+ ${esc(s)}</button>`).join('');
+    updatePreview();
+  }
+  function addTag(t) {
+    t = t.trim();
+    if (t && !equipamiento.includes(t)) { equipamiento.push(t); renderTags(); }
+  }
+  $('tag-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      addTag(e.target.value);
+      e.target.value = '';
+    } else if (e.key === 'Backspace' && !e.target.value && equipamiento.length) {
+      equipamiento.pop(); renderTags();
+    }
+  });
+  $('tags-box').addEventListener('click', (e) => {
+    const del = e.target.closest('button[data-i]');
+    if (del) { equipamiento.splice(parseInt(del.dataset.i), 1); renderTags(); }
+    else $('tag-input').focus();
+  });
+  $('tags-suggest').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-tag]');
+    if (btn) addTag(btn.dataset.tag);
+  });
+
+  /* ── Fotos: drag & drop + redimensionado ── */
+  const dz = $('dropzone');
+  dz.addEventListener('click', () => $('file-input').click());
+  dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+  dz.addEventListener('drop', (e) => {
+    e.preventDefault(); dz.classList.remove('dragover');
+    handleFiles(e.dataTransfer.files);
+  });
+  $('file-input').addEventListener('change', (e) => { handleFiles(e.target.files); e.target.value = ''; });
+
+  function handleFiles(fileList) {
+    const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+    if (!files.length) return;
+    const libres = MAX_FOTOS - fotos.length;
+    if (libres <= 0) { AdminUI.toast('Máximo ' + MAX_FOTOS + ' fotos por publicación', 'danger'); return; }
+    files.slice(0, libres).forEach(f => {
+      const reader = new FileReader();
+      reader.onload = () => downscale(reader.result, (dataUrl) => {
+        fotos.push(dataUrl);
+        renderFotos();
+      });
+      reader.readAsDataURL(f);
+    });
+  }
+
+  // Reduce las imágenes antes de guardarlas para que el catálogo cargue rápido
+  function downscale(src, cb) {
+    const img = new Image();
+    img.onload = () => {
+      const MAX = 1000;
+      let { width: w, height: h } = img;
+      if (w > MAX || h > MAX) {
+        const r = Math.min(MAX / w, MAX / h);
+        w = Math.round(w * r); h = Math.round(h * r);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(canvas.toDataURL('image/jpeg', 0.78));
+    };
+    img.onerror = () => cb(src);
+    img.src = src;
+  }
+
+  function renderFotos() {
+    $('photos-grid').innerHTML = fotos.map((f, i) => `
+      <div class="photo-thumb">
+        <img src="${esc(UsadosData.fotoSrc(f, '../'))}" alt="Foto ${i + 1}">
+        ${i === 0 ? '<span class="ph-cover">PORTADA</span>' : ''}
+        <button type="button" class="ph-del" data-i="${i}" aria-label="Eliminar foto">✕</button>
+      </div>`).join('');
+    updatePreview();
+  }
+  $('photos-grid').addEventListener('click', (e) => {
+    const del = e.target.closest('.ph-del');
+    if (del) { fotos.splice(parseInt(del.dataset.i), 1); renderFotos(); }
+  });
+
+  /* ── Vista previa + checklist en vivo ── */
+  function valores() {
+    return {
+      marca: $('f-marca').value.trim(),
+      modelo: $('f-modelo').value.trim(),
+      version: $('f-version').value.trim(),
+      anio: parseInt($('f-anio').value) || '',
+      km: parseInt($('f-km').value) || 0,
+      precio: parseInt($('f-precio').value) || 0,
+      moneda: $('f-moneda').value,
+      color: $('f-color').value.trim(),
+      tipo: $('f-tipo').value,
+      combustible: $('f-combustible').value,
+      transmision: $('f-transmision').value,
+      descripcion: $('f-descripcion').value.trim(),
+      equipamiento: equipamiento.slice(),
+      fotos: fotos.slice(),
+      financiacion: $('f-financiacion').checked,
+      tomaUsado: $('f-toma').checked,
+      destacado: $('f-destacado').checked,
+      mlLink: $('f-ml').value.trim(),
+      estado: $('f-estado').value
+    };
+  }
+
+  function updatePreview() {
+    const v = valores();
+    $('pv-title').textContent = UsadosData.titulo(v) || 'Título del vehículo';
+    $('pv-meta').textContent = [v.anio || 'Año', v.km ? UsadosData.fmtKm(v.km) : 'km', v.combustible || 'Combustible', v.transmision || 'Transmisión'].join(' · ');
+    $('pv-price').textContent = v.precio ? UsadosData.fmtPrecio(v) : '$ —';
+    $('pv-color').textContent = v.color || '—';
+    $('pv-tipo').textContent = v.tipo || '—';
+    $('pv-comb').textContent = v.combustible || '—';
+    $('pv-trans').textContent = v.transmision || '—';
+
+    const e = UsadosData.ESTADOS[v.estado];
+    const pvEstado = $('pv-estado');
+    pvEstado.textContent = e.label;
+    pvEstado.className = 'badge ' + e.cls;
+
+    const pvImg = $('pv-img');
+    if (fotos.length) {
+      pvImg.innerHTML = `<img src="${esc(UsadosData.fotoSrc(fotos[0], '../'))}" alt=""><span class="ph-count">${fotos.length} ${fotos.length === 1 ? 'foto' : 'fotos'}</span>`;
+    } else {
+      pvImg.innerHTML = '<div class="no-photo">Sin fotos todavía.<br>La primera foto será la portada.</div>';
+    }
+
+    /* Checklist */
+    const basica = v.marca && v.modelo && v.version && v.anio && v.km >= 0 && $('f-km').value !== '' && v.precio && v.color && v.tipo && v.combustible && v.transmision;
+    const rows = [
+      { icon: Icons.car,    label: 'Información básica', badge: basica ? ['Completo', 'badge-completo'] : ['Pendiente', 'badge-pendiente'] },
+      { icon: Icons.list,   label: 'Descripción',        badge: v.descripcion ? ['Completo', 'badge-completo'] : ['Pendiente', 'badge-pendiente'] },
+      { icon: Icons.camera, label: 'Fotos',              badge: fotos.length ? [fotos.length + '/' + MAX_FOTOS, fotos.length >= 8 ? 'badge-completo' : 'badge-parcial'] : ['Pendiente', 'badge-pendiente'] },
+      { icon: Icons.check,  label: 'Equipamiento',       badge: equipamiento.length ? ['Completo', 'badge-completo'] : ['Pendiente', 'badge-pendiente'] },
+      { icon: Icons.link,   label: 'Link de Mercado Libre', badge: v.mlLink ? ['Completo', 'badge-completo'] : ['Pendiente', 'badge-pendiente'] },
+      { icon: Icons.send,   label: 'Estado de publicación', badge: [e.label, e.cls] }
+    ];
+    $('checklist').innerHTML = rows.map(r => `
+      <div class="chk-row">
+        <span class="k">${r.icon} ${r.label}</span>
+        <span class="badge ${r.badge[1]}">${r.badge[0]}</span>
+      </div>`).join('');
+  }
+
+  document.getElementById('usado-form').addEventListener('input', updatePreview);
+  document.getElementById('usado-form').addEventListener('change', updatePreview);
+  $('f-descripcion').addEventListener('input', (e) => {
+    $('desc-count').textContent = e.target.value.length;
+  });
+
+  /* ── Validación y guardado ── */
+  function validar() {
+    let ok = true;
+    document.querySelectorAll('#usado-form [required]').forEach(input => {
+      const group = input.closest('.f-group');
+      const invalid = !input.value.trim();
+      if (group) group.classList.toggle('invalid', invalid);
+      if (invalid) ok = false;
+    });
+    return ok;
+  }
+
+  function guardar(estado) {
+    const v = valores();
+    if (estado) v.estado = estado;
+
+    if (v.estado === 'publicado' && !validar()) {
+      AdminUI.toast('Completá los campos obligatorios antes de publicar', 'danger');
+      const bad = document.querySelector('.f-group.invalid');
+      if (bad) bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (v.estado === 'borrador' && !v.marca && !v.modelo) {
+      AdminUI.toast('Ingresá al menos la marca y el modelo para guardar', 'danger');
+      return;
+    }
+
+    try {
+      let item;
+      if (editId) {
+        item = UsadosData.update(editId, v);
+      } else {
+        item = UsadosData.create(v);
+      }
+      AdminUI.toast(v.estado === 'publicado' ? 'Usado publicado en la web' : 'Guardado como ' + v.estado, 'success');
+      setTimeout(() => { window.location.href = 'usados.html'; }, 900);
+    } catch (err) {
+      // localStorage lleno (demasiadas fotos en el demo)
+      AdminUI.toast('No se pudo guardar: reducí la cantidad de fotos', 'danger');
+    }
+  }
+
+  $('btn-borrador').addEventListener('click', () => {
+    $('f-estado').value = 'borrador';
+    guardar('borrador');
+  });
+  // Al crear, el botón principal publica; al editar, guarda con el estado del select.
+  document.getElementById('usado-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (editId) {
+      guardar(null);
+    } else {
+      $('f-estado').value = 'publicado';
+      guardar('publicado');
+    }
+  });
+
+  /* ── Modo edición ── */
+  if (editId) {
+    const v = UsadosData.get(editId);
+    if (v) {
+      $('page-title').textContent = 'Editar usado';
+      $('bc-current').textContent = 'Editar usado';
+      document.querySelector('.page-head p').textContent = 'Modificá la información del vehículo. Los cambios se reflejan en el sitio al guardar.';
+      $('btn-publicar').innerHTML = Icons.check + ' Guardar cambios';
+      $('btn-borrador').style.display = 'none';
+      const pv = $('btn-preview');
+      pv.style.display = '';
+      pv.href = '../usado.html?id=' + encodeURIComponent(editId);
+
+      $('f-marca').value = v.marca || '';
+      $('f-modelo').value = v.modelo || '';
+      $('f-version').value = v.version || '';
+      $('f-anio').value = v.anio || '';
+      $('f-km').value = v.km != null ? v.km : '';
+      $('f-precio').value = v.precio || '';
+      $('f-moneda').value = v.moneda || 'ARS';
+      $('f-color').value = v.color || '';
+      $('f-tipo').value = v.tipo || '';
+      $('f-combustible').value = v.combustible || '';
+      $('f-transmision').value = v.transmision || '';
+      $('f-descripcion').value = v.descripcion || '';
+      $('desc-count').textContent = (v.descripcion || '').length;
+      $('f-financiacion').checked = !!v.financiacion;
+      $('f-toma').checked = !!v.tomaUsado;
+      $('f-destacado').checked = !!v.destacado;
+      $('f-ml').value = v.mlLink || '';
+      $('f-estado').value = v.estado || 'borrador';
+      equipamiento = (v.equipamiento || []).slice();
+      fotos = (v.fotos || []).slice();
+    } else {
+      AdminUI.toast('No se encontró el vehículo', 'danger');
+      setTimeout(() => location.href = 'usados.html', 1200);
+    }
+  }
+
+  renderTags();
+  renderFotos();
+  updatePreview();
+</script>
+</body>
+</html>

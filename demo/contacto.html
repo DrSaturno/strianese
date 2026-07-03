@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto y Sucursales | Strianese Concesionario</title>
+  <meta name="description" content="Contactá a Strianese. Sucursales en Castelar, Lomas de Zamora, Lanús y Haedo. Ford, Hyundai, usados, Plan Óvalo y posventa.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">STRIANESE</a>
+    <button class="nav-toggle" aria-label="Menú">☰</button>
+    <div class="nav-links">
+      <a href="ford.html">Ford</a>
+      <a href="hyundai.html">Hyundai</a>
+      <a href="usados.html">Usados</a>
+      <a href="plan-ovalo.html">Plan Óvalo</a>
+      <a href="flotas.html">Ventas Corporativas</a>
+      <a href="posventa.html">Posventa</a>
+      <a href="contacto.html#sucursales" class="active">Sucursales</a>
+      <a href="contacto.html" class="active">Contacto</a>
+    </div>
+    <a href="contacto.html" class="nav-cta">Cotizar →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-sub" style="background:linear-gradient(135deg,var(--blue) 0%,#0a1628 100%);">
+  <div class="container">
+    <h1>Contactanos</h1>
+    <p>Elegí la unidad de negocio que te interesa y completá el formulario. Un asesor especializado te responderá a la brevedad.</p>
+  </div>
+</section>
+
+<!-- SELECTOR DE FORMULARIO -->
+<section class="section">
+  <div class="container" style="max-width:800px;">
+    <div class="tabs-bar" id="contact-tabs" style="margin-bottom:2rem;">
+      <button class="tab active" data-target="form-ford">Ford 0 km</button>
+      <button class="tab" data-target="form-hyundai">Hyundai 0 km</button>
+      <button class="tab" data-target="form-usados">Usados</button>
+      <button class="tab" data-target="form-planovalo">Plan Óvalo</button>
+      <button class="tab" data-target="form-general">General</button>
+    </div>
+
+    <!-- FORD -->
+    <div class="form-card contact-form-panel" id="form-ford">
+      <h3>Consulta Ford 0 km</h3>
+      <p class="form-subtitle">Cotizá tu Ford nuevo o solicitá un test drive</p>
+      <form data-demo data-origin="Pagina Web / Ford 0km">
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre" required></div>
+          <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido" required></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+          <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="11 1234-5678" required></div>
+          <div class="form-group">
+            <label>Modelo</label>
+            <select><option value="">Seleccioná</option><option>Ranger</option><option>Territory</option><option>Everest</option><option>Maverick</option><option>Bronco Sport</option><option>Transit</option></select>
+          </div>
+          <div class="form-group">
+            <label>Consulta</label>
+            <select><option>Cotización</option><option>Test Drive</option><option>Financiación</option><option>Toma de usado</option></select>
+          </div>
+          <div class="form-group full"><label>Mensaje</label><textarea placeholder="Detallá tu consulta"></textarea></div>
+        </div>
+        <button type="submit" class="btn-blue" style="width:100%;justify-content:center;">Enviar consulta Ford →</button>
+        <p class="form-note">Origen CRM: Página Web / Ford 0 km</p>
+      </form>
+    </div>
+
+    <!-- HYUNDAI -->
+    <div class="form-card contact-form-panel" id="form-hyundai" style="display:none;">
+      <h3>Consulta Hyundai 0 km</h3>
+      <p class="form-subtitle">Cotizá tu Hyundai nuevo o pedí test drive</p>
+      <form data-demo data-origin="Pagina Web / Hyundai">
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre" required></div>
+          <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido" required></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+          <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="11 1234-5678" required></div>
+          <div class="form-group">
+            <label>Modelo</label>
+            <select><option value="">Seleccioná</option><option>Tucson</option><option>Santa Fe</option><option>Creta</option><option>HB20s</option><option>HB20</option><option>Staria</option><option>IONIQ 5</option></select>
+          </div>
+          <div class="form-group">
+            <label>Consulta</label>
+            <select><option>Cotización</option><option>Test Drive</option><option>Financiación</option></select>
+          </div>
+          <div class="form-group full"><label>Mensaje</label><textarea placeholder="Detallá tu consulta"></textarea></div>
+        </div>
+        <button type="submit" class="btn-blue" style="width:100%;justify-content:center;">Enviar consulta Hyundai →</button>
+        <p class="form-note">Origen CRM: Página Web / Hyundai</p>
+      </form>
+    </div>
+
+    <!-- USADOS -->
+    <div class="form-card contact-form-panel" id="form-usados" style="display:none;">
+      <h3>Consulta Usados</h3>
+      <p class="form-subtitle">Contanos qué vehículo usado buscás</p>
+      <form data-demo data-origin="Pagina Web / Usados">
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre" required></div>
+          <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido" required></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+          <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="11 1234-5678" required></div>
+          <div class="form-group">
+            <label>Marca que buscás</label>
+            <select><option value="">Cualquier marca</option><option>Ford</option><option>Hyundai</option><option>Toyota</option><option>Volkswagen</option><option>Chevrolet</option><option>Renault</option><option>Otra</option></select>
+          </div>
+          <div class="form-group">
+            <label>Presupuesto</label>
+            <select><option>Hasta $15.000.000</option><option>$15.000.000 - $25.000.000</option><option>$25.000.000 - $40.000.000</option><option>Más de $40.000.000</option></select>
+          </div>
+          <div class="form-group full"><label>¿Qué estás buscando?</label><textarea placeholder="Modelo, año, tipo de vehículo..."></textarea></div>
+        </div>
+        <button type="submit" class="btn-blue" style="width:100%;justify-content:center;">Enviar consulta Usados →</button>
+        <p class="form-note">Origen CRM: Página Web / Usados</p>
+      </form>
+    </div>
+
+    <!-- PLAN ÓVALO -->
+    <div class="form-card contact-form-panel" id="form-planovalo" style="display:none;">
+      <h3>Consulta Plan Óvalo</h3>
+      <p class="form-subtitle">Consultá por tu plan de ahorro Ford</p>
+      <form data-demo data-origin="Pagina Web / Plan Ovalo">
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre" required></div>
+          <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido" required></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+          <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="11 1234-5678" required></div>
+          <div class="form-group">
+            <label>Modelo</label>
+            <select><option value="">Seleccioná</option><option>Ranger</option><option>Territory</option><option>Maverick</option><option>Bronco Sport</option></select>
+          </div>
+          <div class="form-group">
+            <label>Consulta</label>
+            <select><option>Iniciar plan nuevo</option><option>Ya soy adjudicatario</option><option>Transferencia de plan</option><option>Información general</option></select>
+          </div>
+          <div class="form-group full"><label>Mensaje</label><textarea placeholder="Detallá tu consulta sobre Plan Óvalo"></textarea></div>
+        </div>
+        <button type="submit" class="btn-blue" style="width:100%;justify-content:center;">Enviar consulta Plan Óvalo →</button>
+        <p class="form-note">Origen CRM: Página Web / Plan Óvalo</p>
+      </form>
+    </div>
+
+    <!-- GENERAL -->
+    <div class="form-card contact-form-panel" id="form-general" style="display:none;">
+      <h3>Consulta general</h3>
+      <p class="form-subtitle">Contactanos por cualquier otra consulta</p>
+      <form data-demo data-origin="Pagina Web / General">
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre" required></div>
+          <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido" required></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+          <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="11 1234-5678" required></div>
+          <div class="form-group full"><label>Mensaje</label><textarea placeholder="Contanos en qué podemos ayudarte" required></textarea></div>
+        </div>
+        <button type="submit" class="btn-blue" style="width:100%;justify-content:center;">Enviar consulta →</button>
+        <p class="form-note">Origen CRM: Página Web / General</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- SUCURSALES -->
+<section class="section section-alt" id="sucursales">
+  <div class="container">
+    <div class="section-header">
+      <h2>Nuestras sucursales</h2>
+      <p>Visitanos en cualquiera de nuestras 4 ubicaciones</p>
+    </div>
+    <div class="branches-grid">
+      <div class="branch-card fade-in">
+        <div class="branch-map branch-map-lg">
+          <iframe src="https://maps.google.com/maps?q=Mariano%20Castex%201277%2C%20Canning%2C%20Buenos%20Aires&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Strianese Canning"></iframe>
+        </div>
+        <div class="branch-body">
+          <h4><span class="pin">📍</span> Strianese Canning</h4>
+          <div class="branch-detail">Mariano Castex 1277, Canning.</div>
+          <div class="branch-detail" style="font-weight:600;color:var(--gray-700);">📞 5075-0600</div>
+          <div class="branch-detail">🕐 Lun a Vie 8:30 a 18:00 | Sáb 9:00 a 13:00</div>
+        </div>
+      </div>
+      <div class="branch-card fade-in">
+        <div class="branch-map branch-map-lg">
+          <iframe src="https://maps.google.com/maps?q=Hip%C3%B3lito%20Yrigoyen%208679%2C%20Lomas%20de%20Zamora%2C%20Buenos%20Aires&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Strianese Lomas de Zamora"></iframe>
+        </div>
+        <div class="branch-body">
+          <h4><span class="pin">📍</span> Strianese Lomas de Zamora</h4>
+          <div class="branch-detail">Hipólito Yrigoyen 8679, Lomas de Zamora.</div>
+          <div class="branch-detail" style="font-weight:600;color:var(--gray-700);">📞 4239-3700</div>
+          <div class="branch-detail">🕐 Lun a Vie 8:30 a 18:00 | Sáb 9:00 a 13:00</div>
+        </div>
+      </div>
+      <div class="branch-card fade-in">
+        <div class="branch-map branch-map-lg">
+          <iframe src="https://maps.google.com/maps?q=Hip%C3%B3lito%20Yrigoyen%203498%2C%20Lan%C3%BAs%2C%20Buenos%20Aires&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Strianese Lanús"></iframe>
+        </div>
+        <div class="branch-body">
+          <h4><span class="pin">📍</span> Strianese Lanús</h4>
+          <div class="branch-detail">Hipólito Yrigoyen 3498, Lanús.</div>
+          <div class="branch-detail" style="font-weight:600;color:var(--gray-700);">📞 4239-3750</div>
+          <div class="branch-detail">🕐 Lun a Vie 8:30 a 18:00 | Sáb 9:00 a 13:00</div>
+        </div>
+      </div>
+      <div class="branch-card fade-in">
+        <div class="branch-map branch-map-lg">
+          <iframe src="https://maps.google.com/maps?q=Av.%20Hip%C3%B3lito%20Yrigoyen%208237%2C%20Lomas%20de%20Zamora%2C%20Buenos%20Aires&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Strianese Hyundai"></iframe>
+        </div>
+        <div class="branch-body">
+          <h4><span class="pin">📍</span> Strianese Hyundai</h4>
+          <div class="branch-detail">Av. Hipólito Yrigoyen 8237, Lomas de Zamora.</div>
+          <div class="branch-detail" style="font-weight:600;color:var(--gray-700);">📞 4980-0619</div>
+          <div class="branch-detail">🕐 Lun a Vie 8:30 a 18:00 | Sáb 9:00 a 13:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>STRIANESE</h3>
+        <p>Concesionario oficial Ford e Hyundai. Más de 100 años de trayectoria junto a nuestros clientes.</p>
+        <div class="footer-contact">📞 <a href="tel:08102228000">0810 222 8000</a></div>
+        <div class="footer-contact">✉ <a href="mailto:info@strianese.com.ar">info@strianese.com.ar</a></div>
+        <div class="social-links">
+          <a href="#">f</a>
+          <a href="#">ig</a>
+          <a href="#">yt</a>
+          <a href="#">𝕏</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces rápidos</h4>
+        <a href="ford.html">Ford 0 km</a>
+        <a href="hyundai.html">Hyundai 0 km</a>
+        <a href="usados.html">Usados</a>
+        <a href="plan-ovalo.html">Plan Óvalo</a>
+        <a href="flotas.html">Ventas Corporativas</a>
+        <a href="contacto.html#sucursales">Sucursales</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Posventa</h4>
+        <a href="posventa.html">Turnos online</a>
+        <a href="posventa.html">Repuestos originales</a>
+        <a href="posventa.html">Garantía</a>
+        <a href="posventa.html">Consejos y mantenimiento</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Suscribite a nuestro newsletter</h4>
+        <p>Enterate de novedades, lanzamientos y promociones exclusivas.</p>
+        <form class="newsletter-form" data-demo data-origin="Newsletter">
+          <input type="email" placeholder="Ingresá tu email">
+          <button type="submit">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Strianese. Todos los derechos reservados.</span>
+      <div>
+        <a href="#">Términos y condiciones</a> · <a href="#">Política de privacidad</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="whatsapp-fab" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="js/main.js"></script>
+<script>
+// Contact form tabs
+document.querySelectorAll('#contact-tabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#contact-tabs .tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.contact-form-panel').forEach(p => p.style.display = 'none');
+    const target = document.getElementById(tab.dataset.target);
+    if (target) target.style.display = '';
+  });
+});
+// Auto-select tab from URL params
+const params = new URLSearchParams(window.location.search);
+const origen = params.get('origen');
+if (origen) {
+  const map = { ford: 'form-ford', hyundai: 'form-hyundai', usados: 'form-usados', planovalo: 'form-planovalo' };
+  const targetId = map[origen];
+  if (targetId) {
+    document.querySelectorAll('#contact-tabs .tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.target === targetId);
+    });
+    document.querySelectorAll('.contact-form-panel').forEach(p => p.style.display = 'none');
+    const el = document.getElementById(targetId);
+    if (el) el.style.display = '';
+  }
+}
+</script>
+</body>
+</html>

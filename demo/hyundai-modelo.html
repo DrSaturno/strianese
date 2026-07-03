@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelo Hyundai | Strianese Concesionario Oficial</title>
+  <meta name="description" content="Ficha completa del modelo Hyundai 0 km, con especificaciones, versiones y cotización en Strianese, concesionario oficial Hyundai.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">STRIANESE</a>
+    <button class="nav-toggle" aria-label="Menú">☰</button>
+    <div class="nav-links">
+      <a href="ford.html">Ford</a>
+      <a href="hyundai.html" class="active">Hyundai</a>
+      <a href="usados.html">Usados</a>
+      <a href="plan-ovalo.html">Plan Óvalo</a>
+      <a href="flotas.html">Ventas Corporativas</a>
+      <a href="posventa.html">Posventa</a>
+      <a href="contacto.html#sucursales">Sucursales</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <a href="contacto.html" class="nav-cta">Cotizar →</a>
+  </div>
+</nav>
+
+<div class="ficha-breadcrumb" id="breadcrumb">
+  <a href="hyundai.html">Hyundai 0 km</a><span class="sep">›</span><span id="bc-name">Modelo</span>
+</div>
+
+<section class="section" style="padding-top:1.4rem;" id="ficha-root">
+  <div class="container">
+    <div id="modelo-layout" style="display:none;">
+
+      <!-- Título centrado -->
+      <div class="modelo-title">
+        <span class="brand-tag" style="color:var(--hyundai);">Hyundai 0 km</span>
+        <h1 id="ficha-h1"></h1>
+        <div class="sub" id="ficha-sub"></div>
+      </div>
+
+      <!-- Franja de especificaciones -->
+      <div class="modelo-specs-strip" id="specs-strip"></div>
+
+      <!-- Imagen + info -->
+      <div class="modelo-hero">
+        <div class="modelo-hero-img" id="hero-img"></div>
+        <div class="modelo-hero-info">
+          <div class="ficha-badges" id="ficha-badges"></div>
+          <p class="modelo-desc" id="ficha-desc"></p>
+          <h3 style="color:var(--hyundai);">Puntos destacados</h3>
+          <ul class="modelo-bullets" id="destacados-list"></ul>
+          <h3 style="color:var(--hyundai);">Versiones disponibles</h3>
+          <div class="equip-chips modelo-versiones" id="versiones-chips"></div>
+        </div>
+      </div>
+
+      <!-- CTA centrado -->
+      <div class="modelo-cta-row">
+        <a href="#consulta" class="btn-primary">Solicitar cotización →</a>
+        <a href="#" class="btn-outline-dark" id="btn-testdrive">Solicitar test drive</a>
+      </div>
+    </div>
+
+    <!-- Modelo no encontrado -->
+    <div id="not-found" style="display:none;text-align:center;padding:4rem 1rem;">
+      <h1 style="font-size:1.6rem;color:var(--gray-800);margin-bottom:.5rem;">No encontramos ese modelo</h1>
+      <p style="color:var(--gray-500);margin-bottom:1.5rem;">Puede que el link esté vencido. Mirá la gama completa Hyundai.</p>
+      <a href="hyundai.html" class="btn-primary">Ver gama Hyundai →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARIO DE COTIZACIÓN A LO ANCHO -->
+<section class="section modelo-form-section" id="consulta-section" style="display:none;">
+  <div class="container">
+    <div class="form-card modelo-form-card" id="consulta">
+      <h3 style="text-align:center;">Cotizá este modelo</h3>
+      <p class="form-subtitle" style="text-align:center;">Dejanos tus datos y un asesor te contacta en menos de 24 hs.</p>
+      <form data-demo data-origin="Hyundai / Modelo">
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre y apellido</label><input type="text" placeholder="Tu nombre" required></div>
+          <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="11 1234 5678" required></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+          <div class="form-group full"><label>Mensaje</label><textarea id="consulta-msg" placeholder="Hola, quiero más información..."></textarea></div>
+        </div>
+        <input type="hidden" id="consulta-vehiculo" name="vehiculo">
+        <div class="form-submit"><button type="submit" class="btn-primary">Enviar consulta →</button></div>
+        <p class="form-note" style="text-align:center;">Al enviar aceptás nuestra política de privacidad. El lead ingresa a Pilot CRM como Página Web / Hyundai.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- SIMILARES -->
+<section class="section section-alt" id="similares-section" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <h2>Otros modelos que te pueden interesar</h2>
+      <a href="hyundai.html" class="btn-link">Ver toda la gama →</a>
+    </div>
+    <div class="vehicle-grid" id="similares-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>STRIANESE</h3>
+        <p>Concesionario oficial Ford e Hyundai. Más de 100 años de trayectoria junto a nuestros clientes.</p>
+        <div class="footer-contact">📞 <a href="tel:08102228000">0810 222 8000</a></div>
+        <div class="footer-contact">✉ <a href="mailto:info@strianese.com.ar">info@strianese.com.ar</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces rápidos</h4>
+        <a href="ford.html">Ford 0 km</a>
+        <a href="hyundai.html">Hyundai 0 km</a>
+        <a href="usados.html">Usados</a>
+        <a href="plan-ovalo.html">Plan Óvalo</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Posventa</h4>
+        <a href="posventa.html">Turnos online</a>
+        <a href="posventa.html">Repuestos originales</a>
+        <a href="posventa.html">Garantía</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Suscribite a nuestro newsletter</h4>
+        <p>Enterate de novedades, lanzamientos y promociones exclusivas.</p>
+        <form class="newsletter-form" data-demo data-origin="Newsletter">
+          <input type="email" placeholder="Ingresá tu email">
+          <button type="submit">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Strianese. Todos los derechos reservados.</span>
+      <div>
+        <a href="#">Términos y condiciones</a> · <a href="#">Política de privacidad</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="whatsapp-fab" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="js/hyundai-data.js"></script>
+<script>
+(() => {
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const params = new URLSearchParams(location.search);
+  const m = HyundaiData.get(params.get('id'));
+
+  if (!m) {
+    document.getElementById('not-found').style.display = 'block';
+    return;
+  }
+
+  const catLabel = (HyundaiData.CATEGORIAS.find(c => c.id === m.categoria) || {}).label || m.categoria;
+
+  document.title = 'Hyundai ' + m.nombre + ' 0 km | Strianese Concesionario Oficial';
+  document.getElementById('bc-name').textContent = m.nombre;
+  document.getElementById('modelo-layout').style.display = '';
+  document.getElementById('consulta-section').style.display = '';
+
+  document.getElementById('ficha-h1').textContent = m.nombre;
+  document.getElementById('ficha-sub').textContent = `${catLabel} · ${m.combustible} · ${m.plazas} plazas`;
+
+  document.getElementById('specs-strip').innerHTML = [
+    ['Motor', m.motor], ['Potencia', m.potencia],
+    ['Transmisión', m.transmision], ['Tracción', m.traccion],
+    ['Combustible', m.combustible], ['Plazas', m.plazas]
+  ].map(([k, v]) => `<div class="cell"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('');
+
+  document.getElementById('hero-img').innerHTML =
+    `<img src="${esc(m.img)}" alt="Hyundai ${esc(m.nombre)}">`;
+
+  const badges = [];
+  if (m.badge) badges.push(`<span class="ficha-badge gold">${esc(m.badge)}</span>`);
+  if (m.cats.includes('electrificado')) badges.push('<span class="ficha-badge">⚡ Electrificado</span>');
+  badges.push('<span class="ficha-badge">🏷️ 0 km · Garantía oficial Hyundai</span>');
+  badges.push('<span class="ficha-badge">💳 Financiación a tu medida</span>');
+  document.getElementById('ficha-badges').innerHTML = badges.join('');
+
+  document.getElementById('ficha-desc').textContent = m.descLarga;
+  document.getElementById('destacados-list').innerHTML = m.destacados.map(t => `<li>${esc(t)}</li>`).join('');
+  document.getElementById('versiones-chips').innerHTML = m.versiones.map(t => `<span>${esc(t)}</span>`).join('');
+
+  document.getElementById('btn-testdrive').href = `contacto.html?modelo=${m.id}&origen=hyundai&tipo=testdrive`;
+
+  document.getElementById('consulta-msg').value = `Hola, quiero cotizar el Hyundai ${m.nombre} 0 km.`;
+  document.getElementById('consulta-vehiculo').value = 'Hyundai ' + m.nombre;
+
+  /* Similares: misma categoría primero */
+  const similares = HyundaiData.MODELOS.filter(o => o.id !== m.id)
+    .sort((a, b) => (b.categoria === m.categoria ? 1 : 0) - (a.categoria === m.categoria ? 1 : 0))
+    .slice(0, 4);
+  document.getElementById('similares-section').style.display = '';
+  document.getElementById('similares-grid').innerHTML = similares.map(s => `
+    <div class="vehicle-card">
+      <a href="hyundai-modelo.html?id=${s.id}">
+        <div class="vehicle-img" style="background:linear-gradient(135deg,#f4f6f8,#e9edf1);">
+          ${s.badge ? `<span class="vehicle-badge hyundai">${esc(s.badge)}</span>` : ''}
+          <img src="${esc(s.img)}" alt="Hyundai ${esc(s.nombre)}" loading="lazy">
+        </div>
+      </a>
+      <div class="vehicle-info">
+        <span class="brand hyundai-brand">Hyundai</span>
+        <h3>${esc(s.nombre)}</h3>
+        <p class="desc">${esc(s.desc)}</p>
+        <div class="vehicle-actions">
+          <a href="hyundai-modelo.html?id=${s.id}" class="btn-blue btn-sm">Ver modelo</a>
+          <a href="contacto.html?modelo=${s.id}&origen=hyundai" class="btn-outline btn-sm">Cotizar</a>
+        </div>
+      </div>
+    </div>`).join('');
+})();
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

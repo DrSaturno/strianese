@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+  <g fill="rgba(30,50,80,.7)" fill-rule="evenodd">
+    <path d="M50 140 C50 132 55 110 65 100 L95 95 L130 65 C140 55 158 48 175 48 L250 48 C265 48 278 55 285 65 L310 95 L340 100 C348 105 355 115 355 125 L355 130 C355 135 352 140 345 140 L50 140 Z"/>
+    <rect x="55" y="140" width="290" height="8" rx="4" fill="rgba(30,50,80,.2)"/>
+    <circle cx="115" cy="145" r="22" fill="rgba(30,50,80,.8)"/>
+    <circle cx="115" cy="145" r="12" fill="rgba(200,200,200,.5)"/>
+    <circle cx="115" cy="145" r="5" fill="rgba(30,50,80,.4)"/>
+    <circle cx="300" cy="145" r="22" fill="rgba(30,50,80,.8)"/>
+    <circle cx="300" cy="145" r="12" fill="rgba(200,200,200,.5)"/>
+    <circle cx="300" cy="145" r="5" fill="rgba(30,50,80,.4)"/>
+    <path d="M135 65 L175 48 L215 48 L205 92 L115 92 Z" fill="rgba(100,160,220,.25)"/>
+    <path d="M215 48 L250 48 L280 62 L310 92 L205 92 Z" fill="rgba(100,160,220,.2)"/>
+    <line x1="205" y1="48" x2="205" y2="92" stroke="rgba(30,50,80,.2)" stroke-width="2"/>
+    <rect x="335" y="102" width="14" height="10" rx="3" fill="rgba(200,160,50,.5)"/>
+    <rect x="55" y="105" width="12" height="8" rx="2" fill="rgba(30,50,80,.4)"/>
+  </g>
+</svg>

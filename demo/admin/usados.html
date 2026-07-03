@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usados | Administración Strianese</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="sidebar"></aside>
+  <div class="admin-main">
+    <header class="admin-topbar" id="topbar"></header>
+    <main class="admin-content">
+
+      <div class="breadcrumb"><a href="index.html">Dashboard</a><span class="sep">›</span><span class="current">Usados</span></div>
+
+      <div class="page-head">
+        <div>
+          <h1>Usados</h1>
+          <p>Gestioná las publicaciones del catálogo: cargá, editá, pausá o eliminá vehículos.</p>
+        </div>
+        <div class="page-head-actions">
+          <a href="cargar-usado.html" class="btn btn-primary" id="btn-new"></a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="list-toolbar">
+          <div class="list-search">
+            <span id="search-icon"></span>
+            <input type="text" id="search" placeholder="Buscar por marca, modelo o versión...">
+          </div>
+          <div class="filter-pills" id="pills">
+            <button data-estado="" class="active">Todos</button>
+            <button data-estado="publicado">Publicados</button>
+            <button data-estado="borrador">Borradores</button>
+            <button data-estado="pausado">Pausados</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Vehículo</th>
+                <th>Año</th>
+                <th>Kilometraje</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Última actualización</th>
+                <th style="text-align:right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+          <div id="empty" class="empty-state" style="display:none"></div>
+        </div>
+
+        <div class="table-foot">
+          <span id="foot-count"></span>
+          <div class="pager" id="pager"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="../js/usados-data.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  AdminAuth.guard();
+  AdminUI.renderShell('usados');
+  document.getElementById('btn-new').innerHTML = Icons.plus + ' Cargar usado';
+  document.getElementById('search-icon').outerHTML = Icons.search;
+
+  const esc = AdminUI.escapeHtml;
+  const PAGE_SIZE = 8;
+  let state = { q: '', estado: '', page: 1 };
+
+  function filtered() {
+    const q = state.q.toLowerCase();
+    return UsadosData.all().filter(v => {
+      if (state.estado && v.estado !== state.estado) return false;
+      if (q && !UsadosData.titulo(v).toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  function render() {
+    const list = filtered();
+    const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (state.page > pages) state.page = pages;
+    const start = (state.page - 1) * PAGE_SIZE;
+    const slice = list.slice(start, start + PAGE_SIZE);
+
+    const body = document.getElementById('table-body');
+    const empty = document.getElementById('empty');
+
+    if (!slice.length) {
+      body.innerHTML = '';
+      empty.style.display = 'block';
+      empty.innerHTML = Icons.car + '<strong>No se encontraron usados</strong><span>Probá con otra búsqueda o cargá un vehículo nuevo.</span>';
+    } else {
+      empty.style.display = 'none';
+      body.innerHTML = slice.map(v => {
+        const e = UsadosData.ESTADOS[v.estado] || UsadosData.ESTADOS.borrador;
+        const foto = v.fotos && v.fotos.length ? `<img src="${esc(UsadosData.fotoSrc(v.fotos[0], '../'))}" alt="">` : '';
+        const toggle = v.estado === 'publicado'
+          ? `<button data-act="pausar" data-id="${esc(v.id)}">${Icons.pause} Pausar publicación</button>`
+          : `<button data-act="publicar" data-id="${esc(v.id)}">${Icons.play} Publicar en la web</button>`;
+        return `
+          <tr>
+            <td>
+              <div class="veh-cell">
+                <div class="veh-thumb">${foto}</div>
+                <div>
+                  <div class="veh-name">${esc(UsadosData.titulo(v))}</div>
+                  <div class="veh-sub">${esc(v.combustible)} · ${esc(v.transmision)} · ${esc(v.color)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="td-muted">${v.anio}</td>
+            <td class="td-muted">${UsadosData.fmtKm(v.km)}</td>
+            <td class="td-price">${UsadosData.fmtPrecio(v)}</td>
+            <td><span class="badge ${e.cls}">${e.label}</span></td>
+            <td class="td-muted">${UsadosData.fmtFecha(v.actualizado)}</td>
+            <td>
+              <div class="row-actions">
+                <a class="icon-btn" href="../usado.html?id=${esc(v.id)}" target="_blank" title="Ver ficha pública">${Icons.eye}</a>
+                <a class="icon-btn" href="cargar-usado.html?id=${esc(v.id)}" title="Editar">${Icons.edit}</a>
+                <div class="row-menu">
+                  <button class="icon-btn" data-menu="${esc(v.id)}" title="Más acciones">${Icons.dots}</button>
+                  <div class="row-menu-pop" id="menu-${esc(v.id)}">
+                    ${toggle}
+                    <a href="cargar-usado.html?id=${esc(v.id)}">${Icons.edit} Editar datos</a>
+                    <hr>
+                    <button class="danger" data-act="eliminar" data-id="${esc(v.id)}">${Icons.trash} Eliminar</button>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    document.getElementById('foot-count').textContent =
+      list.length ? `Mostrando ${start + 1}–${Math.min(start + PAGE_SIZE, list.length)} de ${list.length} resultados` : 'Sin resultados';
+
+    const pager = document.getElementById('pager');
+    let html = `<button data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>‹</button>`;
+    for (let p = 1; p <= pages; p++) html += `<button data-page="${p}" class="${p === state.page ? 'active' : ''}">${p}</button>`;
+    html += `<button data-page="${state.page + 1}" ${state.page === pages ? 'disabled' : ''}>›</button>`;
+    pager.innerHTML = html;
+  }
+
+  /* ── Eventos ── */
+  document.getElementById('search').addEventListener('input', (e) => {
+    state.q = e.target.value.trim(); state.page = 1; render();
+  });
+
+  document.getElementById('pills').addEventListener('click', (e) => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    document.querySelectorAll('#pills button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.estado = btn.dataset.estado; state.page = 1; render();
+  });
+
+  document.getElementById('pager').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-page]');
+    if (!btn || btn.disabled) return;
+    state.page = parseInt(btn.dataset.page); render();
+  });
+
+  document.getElementById('table-body').addEventListener('click', (e) => {
+    const menuBtn = e.target.closest('[data-menu]');
+    if (menuBtn) {
+      const pop = document.getElementById('menu-' + menuBtn.dataset.menu);
+      const wasOpen = pop.classList.contains('open');
+      document.querySelectorAll('.row-menu-pop.open').forEach(p => p.classList.remove('open'));
+      if (!wasOpen) pop.classList.add('open');
+      return;
+    }
+    const act = e.target.closest('[data-act]');
+    if (!act) return;
+    const id = act.dataset.id;
+    const v = UsadosData.get(id);
+    if (!v) return;
+
+    if (act.dataset.act === 'publicar') {
+      UsadosData.update(id, { estado: 'publicado' });
+      AdminUI.toast('“' + UsadosData.titulo(v) + '” publicado en la web', 'success');
+      render();
+    } else if (act.dataset.act === 'pausar') {
+      UsadosData.update(id, { estado: 'pausado' });
+      AdminUI.toast('Publicación pausada', 'success');
+      render();
+    } else if (act.dataset.act === 'eliminar') {
+      AdminUI.confirm(
+        'Eliminar usado',
+        '¿Seguro que querés eliminar “' + UsadosData.titulo(v) + '”? Esta acción no se puede deshacer.',
+        'Eliminar',
+        () => {
+          UsadosData.remove(id);
+          AdminUI.toast('Usado eliminado', 'danger');
+          render();
+        }
+      );
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.row-menu')) {
+      document.querySelectorAll('.row-menu-pop.open').forEach(p => p.classList.remove('open'));
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>

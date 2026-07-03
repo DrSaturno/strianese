@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha de usado | Strianese Concesionario</title>
+  <meta name="description" content="Ficha completa del vehículo usado seleccionado, con garantía y respaldo de Strianese, concesionario oficial Ford e Hyundai.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">STRIANESE</a>
+    <button class="nav-toggle" aria-label="Menú">☰</button>
+    <div class="nav-links">
+      <a href="ford.html">Ford</a>
+      <a href="hyundai.html">Hyundai</a>
+      <a href="usados.html" class="active">Usados</a>
+      <a href="plan-ovalo.html">Plan Óvalo</a>
+      <a href="flotas.html">Ventas Corporativas</a>
+      <a href="posventa.html">Posventa</a>
+      <a href="contacto.html#sucursales">Sucursales</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <a href="contacto.html" class="nav-cta">Cotizar →</a>
+  </div>
+</nav>
+
+<div class="ficha-breadcrumb" id="breadcrumb">
+  <a href="usados.html">Usados</a><span class="sep">›</span><span id="bc-name">Ficha</span>
+</div>
+
+<section class="section" style="padding-top:1.2rem;" id="ficha-root">
+  <div class="container">
+    <div class="ficha-layout" id="ficha-layout" style="display:none;">
+
+      <!-- Galería + descripción -->
+      <div>
+        <div class="ficha-gallery-main" id="gallery-main"></div>
+        <div class="ficha-thumbs" id="gallery-thumbs"></div>
+
+        <h2 class="ficha-section-title">Descripción</h2>
+        <p class="ficha-desc" id="ficha-desc"></p>
+
+        <div id="equip-wrap">
+          <h2 class="ficha-section-title">Equipamiento destacado</h2>
+          <div class="equip-chips" id="equip-chips"></div>
+        </div>
+      </div>
+
+      <!-- Datos + consulta -->
+      <div>
+        <div class="ficha-title">
+          <span class="brand" id="ficha-brand" style="font-size:.72rem;color:var(--blue);text-transform:uppercase;letter-spacing:1px;font-weight:700;"></span>
+          <h1 id="ficha-h1"></h1>
+          <div class="ficha-sub" id="ficha-sub"></div>
+        </div>
+        <div class="ficha-price" id="ficha-price"></div>
+        <div class="ficha-badges" id="ficha-badges"></div>
+
+        <div class="ficha-specs" id="ficha-specs"></div>
+
+        <div class="ficha-cta">
+          <a href="#consulta" class="btn-blue">Consultar por este usado</a>
+          <a href="#" class="btn-gold" id="btn-ml" target="_blank" rel="noopener" style="display:none;border-radius:30px;">Ver en Mercado Libre</a>
+        </div>
+
+        <div class="form-card ficha-form-card" id="consulta">
+          <h3>Consultá por este vehículo</h3>
+          <p class="form-subtitle">Dejanos tus datos y un asesor te contacta en menos de 24 hs.</p>
+          <form data-demo data-origin="Usados / Ficha">
+            <div class="form-grid">
+              <div class="form-group"><label>Nombre y apellido</label><input type="text" placeholder="Tu nombre" required></div>
+              <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="11 1234 5678" required></div>
+              <div class="form-group full"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+              <div class="form-group full"><label>Mensaje</label><textarea id="consulta-msg" placeholder="Hola, quiero más información..."></textarea></div>
+            </div>
+            <input type="hidden" id="consulta-vehiculo" name="vehiculo">
+            <div class="form-submit"><button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Enviar consulta →</button></div>
+            <p class="form-note">Al enviar aceptás nuestra política de privacidad. El lead ingresa a Pilot CRM como Página Web / Usados.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehículo no encontrado -->
+    <div id="not-found" style="display:none;text-align:center;padding:4rem 1rem;">
+      <h1 style="font-size:1.6rem;color:var(--gray-800);margin-bottom:.5rem;">Este usado ya no está disponible</h1>
+      <p style="color:var(--gray-500);margin-bottom:1.5rem;">Puede haberse vendido o pausado la publicación. Mirá otras opciones del catálogo.</p>
+      <a href="usados.html" class="btn-primary">Ver catálogo de usados →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SIMILARES -->
+<section class="section section-alt" id="similares-section" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <h2>Otros usados que te pueden interesar</h2>
+      <a href="usados.html" class="btn-link">Ver todo el catálogo →</a>
+    </div>
+    <div class="vehicle-grid" id="similares-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>STRIANESE</h3>
+        <p>Concesionario oficial Ford e Hyundai. Más de 100 años de trayectoria junto a nuestros clientes.</p>
+        <div class="footer-contact">📞 <a href="tel:08102228000">0810 222 8000</a></div>
+        <div class="footer-contact">✉ <a href="mailto:info@strianese.com.ar">info@strianese.com.ar</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces rápidos</h4>
+        <a href="ford.html">Ford 0 km</a>
+        <a href="hyundai.html">Hyundai 0 km</a>
+        <a href="usados.html">Usados</a>
+        <a href="plan-ovalo.html">Plan Óvalo</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Posventa</h4>
+        <a href="posventa.html">Turnos online</a>
+        <a href="posventa.html">Repuestos originales</a>
+        <a href="posventa.html">Garantía</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Suscribite a nuestro newsletter</h4>
+        <p>Enterate de novedades, lanzamientos y promociones exclusivas.</p>
+        <form class="newsletter-form" data-demo data-origin="Newsletter">
+          <input type="email" placeholder="Ingresá tu email">
+          <button type="submit">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Strianese. Todos los derechos reservados.</span>
+      <div>
+        <a href="#">Términos y condiciones</a> · <a href="#">Política de privacidad</a> · <a href="admin/login.html" class="footer-admin-link">Administración</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="whatsapp-fab" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="js/usados-data.js"></script>
+<script>
+(() => {
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const params = new URLSearchParams(location.search);
+  const v = UsadosData.get(params.get('id'));
+
+  if (!v) {
+    document.getElementById('not-found').style.display = 'block';
+    return;
+  }
+
+  const titulo = UsadosData.titulo(v);
+  document.title = titulo + ' usado | Strianese Concesionario';
+  document.getElementById('bc-name').textContent = titulo;
+  document.getElementById('ficha-layout').style.display = '';
+
+  /* Galería */
+  const fotos = (v.fotos && v.fotos.length) ? v.fotos : [];
+  const main = document.getElementById('gallery-main');
+  const thumbs = document.getElementById('gallery-thumbs');
+  function showFoto(i) {
+    if (!fotos.length) {
+      main.innerHTML = '<span style="color:var(--gray-400);font-size:.85rem;">Fotos próximamente</span>';
+      return;
+    }
+    main.innerHTML = `<img src="${esc(UsadosData.fotoSrc(fotos[i]))}" alt="${esc(titulo)} — foto ${i + 1}">`;
+    thumbs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('active', j === i));
+  }
+  thumbs.innerHTML = fotos.length > 1 ? fotos.map((f, i) =>
+    `<button type="button" data-i="${i}"><img src="${esc(UsadosData.fotoSrc(f))}" alt=""></button>`).join('') : '';
+  thumbs.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-i]');
+    if (b) showFoto(parseInt(b.dataset.i));
+  });
+  showFoto(0);
+
+  /* Datos */
+  document.getElementById('ficha-brand').textContent = v.marca;
+  document.getElementById('ficha-h1').textContent = [v.modelo, v.version].filter(Boolean).join(' ');
+  document.getElementById('ficha-sub').textContent = `${v.anio} · ${UsadosData.fmtKm(v.km)} · ${v.combustible} · ${v.transmision}`;
+  document.getElementById('ficha-price').textContent = UsadosData.fmtPrecio(v);
+
+  const badges = [];
+  if (v.estado !== 'publicado') badges.push('<span class="ficha-badge gold">Publicación en pausa</span>');
+  if (v.financiacion) badges.push('<span class="ficha-badge">💳 Financiación disponible</span>');
+  if (v.tomaUsado) badges.push('<span class="ficha-badge">🔄 Tomamos tu usado</span>');
+  badges.push('<span class="ficha-badge gold">🛡️ Garantía Strianese</span>');
+  document.getElementById('ficha-badges').innerHTML = badges.join('');
+
+  document.getElementById('ficha-specs').innerHTML = [
+    ['Marca', v.marca], ['Modelo', v.modelo],
+    ['Versión', v.version], ['Año', v.anio],
+    ['Kilometraje', UsadosData.fmtKm(v.km)], ['Color', v.color],
+    ['Tipo', v.tipo], ['Combustible', v.combustible],
+    ['Transmisión', v.transmision], ['Moneda', v.moneda === 'USD' ? 'Dólares' : 'Pesos']
+  ].map(([k, val]) => `<div class="spec"><span class="k">${k}</span><span class="v">${esc(val)}</span></div>`).join('');
+
+  document.getElementById('ficha-desc').textContent = v.descripcion || 'Consultá por más información sobre este vehículo.';
+
+  const chips = document.getElementById('equip-chips');
+  if (v.equipamiento && v.equipamiento.length) {
+    chips.innerHTML = v.equipamiento.map(t => `<span>${esc(t)}</span>`).join('');
+  } else {
+    document.getElementById('equip-wrap').style.display = 'none';
+  }
+
+  if (v.mlLink) {
+    const ml = document.getElementById('btn-ml');
+    ml.href = v.mlLink;
+    ml.style.display = '';
+  }
+
+  document.getElementById('consulta-msg').value = `Hola, quiero más información sobre el ${titulo} (${v.anio}).`;
+  document.getElementById('consulta-vehiculo').value = titulo;
+
+  /* Similares */
+  const similares = UsadosData.published().filter(o => o.id !== v.id)
+    .sort((a, b) => (a.tipo === v.tipo ? -1 : 0) - (b.tipo === v.tipo ? -1 : 0))
+    .slice(0, 4);
+  if (similares.length) {
+    document.getElementById('similares-section').style.display = '';
+    document.getElementById('similares-grid').innerHTML = similares.map(s => `
+      <div class="vehicle-card used-card">
+        <a href="usado.html?id=${esc(s.id)}">
+          <div class="vehicle-img" style="background:linear-gradient(135deg,#e8e8e8,#d0d0d0);">
+            <span class="vehicle-badge usado">Usado</span>
+            ${s.fotos && s.fotos.length ? `<img src="${esc(UsadosData.fotoSrc(s.fotos[0]))}" alt="${esc(UsadosData.titulo(s))}">` : ''}
+          </div>
+        </a>
+        <div class="vehicle-info">
+          <span class="brand">${esc(s.marca)}</span>
+          <h3>${esc([s.modelo, s.version].filter(Boolean).join(' '))}</h3>
+          <div class="used-meta">
+            <span>📅 ${s.anio}</span><span>📏 ${UsadosData.fmtKm(s.km)}</span>
+            <span>⛽ ${esc(s.combustible)}</span><span>⚙️ ${esc(s.transmision)}</span>
+          </div>
+          <div class="vehicle-price">${UsadosData.fmtPrecio(s)}</div>
+          <div class="vehicle-actions">
+            <a href="usado.html?id=${esc(s.id)}" class="btn-blue btn-sm">Ver ficha</a>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+})();
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>
