@@ -444,6 +444,11 @@ ul { list-style: none; }
 .features-grid {
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem;
 }
+.features-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.features-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) {
+  .features-grid.cols-4 { grid-template-columns: 1fr 1fr; }
+}
 .feature-card {
   text-align: center; padding: 1.5rem 1rem;
   border-radius: var(--radius); background: var(--white);
@@ -756,8 +761,13 @@ ul { list-style: none; }
 }
 .fade-in.visible { opacity: 1; transform: translateY(0); }
 
-/* ── MOBILE ── */
-@media (max-width: 768px) {
+/* ── TABLET ──
+   La nav colapsa a hamburguesa en ≤900px: con los 8 links + CTA el layout
+   horizontal recién entra cómodo a partir de ~900px de ancho. */
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
   .nav-links {
     display: none; position: fixed; top: 64px; left: 0; right: 0;
     background: var(--white); flex-direction: column;
@@ -768,7 +778,10 @@ ul { list-style: none; }
   .nav-links a { padding: .7rem 1rem; width: 100%; color: var(--gray-700); }
   .nav-toggle { display: block; }
   .nav-cta { display: none; }
+}
 
+/* ── MOBILE ── */
+@media (max-width: 768px) {
   .hero h1 { font-size: 2rem; }
   .hero { min-height: auto; }
   .hero-content { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -779,7 +792,7 @@ ul { list-style: none; }
   .section-header { flex-direction: column; align-items: flex-start; }
 
   .vehicle-grid { grid-template-columns: 1fr; }
-  .features-grid { grid-template-columns: 1fr 1fr; }
+  .features-grid, .features-grid.cols-3, .features-grid.cols-4 { grid-template-columns: 1fr 1fr; }
   .branches-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .form-grid { grid-template-columns: 1fr; }
@@ -793,7 +806,7 @@ ul { list-style: none; }
 
 @media (max-width: 480px) {
   .quick-grid { grid-template-columns: 1fr; }
-  .features-grid { grid-template-columns: 1fr; }
+  .features-grid, .features-grid.cols-3, .features-grid.cols-4 { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero-buttons { flex-direction: column; }
   .tabs, .tabs-bar { overflow-x: auto; flex-wrap: nowrap; }

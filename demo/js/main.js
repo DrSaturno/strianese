@@ -1,9 +1,20 @@
 // Botmaker — webchat (proyecto LZY11SZ0LG), snippet oficial tomado de la web actual
 (function () {
-  let js = document.createElement('script');
+  const js = document.createElement('script');
   js.type = 'text/javascript';
   js.async = true;
   js.src = 'https://go.botmaker.com/rest/webchat/p/LZY11SZ0LG/init.js';
+
+  const timeout = setTimeout(() => {
+    console.warn('[Botmaker] El widget no cargó a tiempo (10s).');
+  }, 10000);
+
+  js.onload = () => clearTimeout(timeout);
+  js.onerror = () => {
+    clearTimeout(timeout);
+    console.error('[Botmaker] Error al cargar el script del webchat.');
+  };
+
   document.body.appendChild(js);
 })();
 
